@@ -1,0 +1,6 @@
+# 이 프로젝트의 Git 상태 확인·스테이징·커밋·worktree 생성을 사전 승인한다.
+prefix_rule(pattern=["git", "status"], decision="allow")
+prefix_rule(pattern=["git", "diff"], decision="allow")
+prefix_rule(pattern=["git", "add"], decision="allow")
+prefix_rule(pattern=["git", "commit"], decision="allow")
+prefix_rule(pattern=["git", "worktree", "add"], decision="allow")
