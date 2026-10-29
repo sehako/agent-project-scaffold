@@ -1,0 +1,7 @@
+interface:
+  display_name: "티켓 구현 계획"
+  short_description: "관련 스펙과 코드를 조사하고 결정을 확정해 티켓별 구현 계획서를 저장합니다"
+  default_prompt: "$ticket-to-plan으로 @docs/tickets/auth/login.md의 3번 티켓 구현 계획서를 작성해줘."
+
+policy:
+  allow_implicit_invocation: true
