@@ -1,0 +1,6 @@
+interface:
+  display_name: "리팩토링"
+  short_description: "동작을 유지하며 구조를 사용자와 합의해 바꿉니다"
+
+policy:
+  allow_implicit_invocation: false
