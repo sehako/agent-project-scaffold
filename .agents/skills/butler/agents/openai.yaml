@@ -1,0 +1,6 @@
+interface:
+  display_name: "Butler"
+  short_description: "코드 요청의 유형과 범위를 판단해 다음 스킬로 안내합니다"
+
+policy:
+  allow_implicit_invocation: false
