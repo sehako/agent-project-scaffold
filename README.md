@@ -77,7 +77,7 @@ python3 -B -m unittest discover -s tests -p 'test_sync_skills.py' -v
 
 - **Graphify:** 프로젝트 내용으로 지식 그래프를 만들고 조회합니다.
 
-Codex 규칙과 Claude 설정은 스테이징, 커밋, worktree 생성 등 일부 Git 작업을 허용합니다. 이 구성을 다른 프로젝트에 적용할 때 권한을 검토하세요.
+Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktree 생성, 푸시, PR 생성·조회 등 일부 Git·GitHub 작업을 허용하고, 강제 푸시, 삭제 푸시, `main`·`master`로의 푸시, PR 머지는 막습니다. 이 규칙은 명령어 문자열만 비교하므로 `git -C . push`처럼 다른 형태로 쓴 명령은 걸리지 않습니다. 보안 경계가 아닙니다. Codex는 규칙이 접두사만 비교해 인자를 좁힐 수 없어서 `git push`가 승인을 묻도록 설정했습니다. 이 구성을 다른 프로젝트에 적용할 때 권한을 검토하세요.
 
 ## 작업 규칙
 

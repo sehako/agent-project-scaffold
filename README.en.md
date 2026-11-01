@@ -57,7 +57,7 @@ These READMEs explain the scaffold itself. After setup, delete them or replace t
 
 - **Graphify:** build and query a knowledge graph of project content.
 
-The Codex rules and Claude settings allow selected Git operations, including staging, committing, and creating worktrees. Review these permissions when adapting the scaffold.
+The Codex rules and Claude settings allow selected Git and GitHub operations, including staging, committing, switching branches, creating worktrees, pushing, and creating or viewing pull requests. They block force pushes, delete pushes, pushes to `main` or `master`, and merging pull requests. The rules compare command text only, so a command written another way, such as `git -C . push`, is not matched. They are not a security boundary. Codex rules match only a command prefix and cannot narrow arguments, so `git push` prompts for approval there. Review these permissions when adapting the scaffold.
 
 ## Conventions
 
