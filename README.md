@@ -66,7 +66,7 @@ python3 -B -m unittest discover -s tests -p 'test_sync_skills.py' -v
 | --- | --- |
 | `AGENTS.md` | 에이전트용 프로젝트 작업 지침과 소통 방식 |
 | `CLAUDE.md` | Claude Code용 프로젝트 작업 지침 |
-| `.agents/skills/` | 코드 리뷰, Graphify, grilling, 검증 스킬 |
+| `.agents/skills/` | Graphify 스킬 |
 | `.claude/skills/` | 공유 스킬 링크 등을 포함한 Claude 스킬 구성 |
 | `.claude/settings.json` | Graphify 훅과 Git 명령 권한 |
 | `.claude/output-styles/` | Claude 응답 스타일 지침 |
@@ -75,10 +75,7 @@ python3 -B -m unittest discover -s tests -p 'test_sync_skills.py' -v
 
 ## 포함된 워크플로
 
-- **Code review:** 변경 사항을 저장소의 개발 기준 및 원래 요구사항과 비교합니다. 사용 전에 `docs/agents/issue-tracker.md`에 이슈 트래커를 설정해야 합니다. 이 파일은 아직 포함되어 있지 않습니다.
 - **Graphify:** 프로젝트 내용으로 지식 그래프를 만들고 조회합니다.
-- **Grilling:** 체계적인 질문으로 계획이나 아이디어를 검토합니다.
-- **Verification before completion:** 완료를 주장하기 전에 새로 실행한 검증 결과를 확인합니다.
 
 Codex 규칙과 Claude 설정은 스테이징, 커밋, worktree 생성 등 일부 Git 작업을 허용합니다. 이 구성을 다른 프로젝트에 적용할 때 권한을 검토하세요.
 

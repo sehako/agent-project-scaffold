@@ -46,7 +46,7 @@ These READMEs explain the scaffold itself. After setup, delete them or replace t
 | --- | --- |
 | `AGENTS.md` | Project instructions and communication guidelines for agents |
 | `CLAUDE.md` | Project instructions for Claude Code |
-| `.agents/skills/` | Code review, Graphify, grilling, and verification skills |
+| `.agents/skills/` | Graphify skill |
 | `.claude/skills/` | Claude skill entries, including links to shared skills |
 | `.claude/settings.json` | Graphify hooks and Git command permissions |
 | `.claude/output-styles/` | Claude communication style instructions |
@@ -55,10 +55,7 @@ These READMEs explain the scaffold itself. After setup, delete them or replace t
 
 ## Included workflows
 
-- **Code review:** compare changes against repository standards and the originating specification. Configure the issue tracker in `docs/agents/issue-tracker.md` before using this workflow; that file is not included yet.
 - **Graphify:** build and query a knowledge graph of project content.
-- **Grilling:** examine a plan or idea through structured questions.
-- **Verification before completion:** require fresh verification evidence before claiming success.
 
 The Codex rules and Claude settings allow selected Git operations, including staging, committing, and creating worktrees. Review these permissions when adapting the scaffold.
 
