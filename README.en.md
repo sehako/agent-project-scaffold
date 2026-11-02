@@ -36,10 +36,32 @@ These READMEs explain the scaffold itself. After setup, delete them or replace t
    graphify --help
    ```
 
-   Ensure `graphify` is on the PATH available to your agent. The included Claude settings invoke `graphify hook-guard` before search and file-reading tools. See the [Graphify skill](.agents/skills/graphify/SKILL.md) for setup and usage details.
+   Ensure `graphify` is on the PATH available to your agent. The included Claude settings invoke `graphify hook-guard` before search and file-reading tools. See the [Graphify skill](.agents/skills/graphify/SKILL.md) for setup and usage details. This skill is not part of the plugin and is installed by Graphify itself.
 
-5. Start code work with `/butler` in Claude Code or `$butler` in Codex. On first use the project settings document `docs/workflow.md` does not exist, so butler tells you, and `write-profile` creates it from the repository after you approve. See [Code work workflow](#code-work-workflow) for the full flow.
+5. Install the `stupid-rabbit` plugin, then start code work with `/stupid-rabbit:butler` in Claude Code or the `butler` skill in Codex. On first use the project settings document `docs/workflow.md` does not exist, so butler tells you, and `write-profile` creates it from the repository after you approve. See [Code work workflow](#code-work-workflow) for the full flow.
 6. Adapt the instructions and permissions to your project. Delete `README.md` and `README.en.md`, or replace their contents with your project's documentation. Then add your application code and commit and push to your new repository when ready.
+
+## Install as a plugin
+
+The twelve workflow skills are distributed as the `stupid-rabbit` plugin. Install it into your tool instead of copying skills into each project.
+
+Claude Code:
+
+```sh
+/plugin marketplace add sehako/agent-project-scaffold
+/plugin install stupid-rabbit@stupid-rabbit-market
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add sehako/agent-project-scaffold
+```
+
+Then install `stupid-rabbit` from `/plugin` (Claude Code) or `/plugins` (Codex). In Claude Code, installed skills are invoked with the plugin name prefix, such as `/stupid-rabbit:butler`.
+
+- Permission rules (`git switch`, `git config branch.*`, `git push`, `gh pr create`, and so on) are not distributed by plugins. Merge this repository's settings into the target project's `.claude/settings.json` and `.codex/rules/` yourself.
+- The Graphify skill is not part of the plugin. Install the Graphify CLI above, then run `graphify install`.
 
 ## Repository contents
 
@@ -47,8 +69,11 @@ These READMEs explain the scaffold itself. After setup, delete them or replace t
 | --- | --- |
 | `AGENTS.md` | Project instructions and communication guidelines for agents |
 | `CLAUDE.md` | Project instructions for Claude Code |
-| `.agents/skills/` | Twelve code work workflow skills and the Graphify skill |
-| `.claude/skills/` | Claude skill entries, including links to shared skills |
+| `skills/` | Twelve code work workflow skills distributed as a plugin |
+| `.claude-plugin/` | Claude Code plugin manifest and marketplace |
+| `plugin.json` | Codex plugin manifest |
+| `.agents/plugins/marketplace.json` | Codex marketplace |
+| `.agents/skills/`, `.claude/skills/` | Graphify skill installed by Graphify |
 | `.claude/settings.json` | Graphify hooks and Git and GitHub command permissions |
 | `.claude/output-styles/` | Claude communication style instructions |
 | `.codex/rules/project.rules` | Codex approval rules for selected Git and GitHub commands |
