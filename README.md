@@ -36,31 +36,32 @@ AI 에이전트로 코딩할 때 프로젝트 지침, 스킬, 도구 권한을 �
    graphify --help
    ```
 
-   에이전트가 사용하는 PATH에서 `graphify`를 실행할 수 있어야 합니다. 포함된 Claude 설정은 검색 및 파일 읽기 도구를 사용하기 전에 `graphify hook-guard`를 호출합니다. 자세한 설치 및 사용 방법은 [Graphify 스킬](.agents/skills/graphify/SKILL.md)을 참고하세요.
+   에이전트가 사용하는 PATH에서 `graphify`를 실행할 수 있어야 합니다. 포함된 Claude 설정은 검색 및 파일 읽기 도구를 사용하기 전에 `graphify hook-guard`를 호출합니다. 자세한 설치 및 사용 방법은 [Graphify 스킬](.agents/skills/graphify/SKILL.md)을 참고하세요. 이 스킬은 플러그인에 포함되지 않고 Graphify가 직접 설치합니다.
 
-5. 코드 작업은 Claude Code에서 `/butler`, Codex에서 `$butler`로 시작합니다. 처음에는 프로젝트별 설정 문서 `docs/workflow.md`가 없으므로 butler가 알리고, 승인하면 `write-profile`이 저장소를 읽어 만듭니다. 자세한 흐름은 [코드 작업 워크플로](#코드-작업-워크플로)를 참고하세요.
+5. 코드 작업은 `stupid-rabbit` 플러그인을 설치한 뒤 Claude Code에서 `/stupid-rabbit:butler`, Codex에서 `butler` 스킬로 시작합니다. 처음에는 프로젝트별 설정 문서 `docs/workflow.md`가 없으므로 butler가 알리고, 승인하면 `write-profile`이 저장소를 읽어 만듭니다. 자세한 흐름은 [코드 작업 워크플로](#코드-작업-워크플로)를 참고하세요.
 6. 프로젝트에 맞게 지침과 권한을 조정합니다. `README.md`와 `README.en.md`는 삭제하거나 새 프로젝트의 문서로 교체하세요. 이후 애플리케이션 코드를 추가하고, 준비되면 새 저장소에 커밋하고 푸시합니다.
 
-## 기존 저장소에 스킬 적용하기
+## 플러그인으로 설치하기
 
-`jq`가 설치된 환경에서 이 저장소의 스크립트를 실행합니다. 대상은 이미 존재하는 디렉터리여야 하며, 실행 위치와 관계없이 이 스캐폴드의 스킬을 복사합니다.
+워크플로 스킬 12종은 `stupid-rabbit` 플러그인으로 배포합니다. 스킬을 프로젝트에 복사하지 않고 도구에 설치합니다.
 
-```sh
-./scripts/sync-skills.sh --dry-run /path/to/target-repo
-./scripts/sync-skills.sh /path/to/target-repo
-```
-
-- `.agents/skills/`와 `.claude/skills/`의 같은 이름의 스킬을 디렉터리째 교체합니다. **교체되는 스킬의 로컬 수정과 원본에 없는 파일은 삭제됩니다.** 대상에만 있는 스킬은 보존하고, 상대 심볼릭 링크는 그대로 복사합니다.
-- `skills-lock.json`은 복사한 외부 스킬의 항목을 추가·갱신합니다. 원본 lock에 없는 로컬 스킬로 교체하면 기존 항목을 제거합니다. 대상 전용 항목과 그 밖의 최상위 필드는 보존합니다.
-- `AGENTS.md`와 도구 설정 등 스킬 외 파일은 변경하지 않습니다. 대상 lock이 없으면 생성하며, 잘못된 JSON 또는 지원하지 않는 lock 버전(`version: 1` 이외)은 파일 변경 전에 거부합니다.
-- 워크플로 스킬이 쓰는 권한(`git switch`, `git config branch.*`, `git push`, `gh pr create` 등)은 `.claude/settings.json`과 `.codex/rules/`에 있어서 복사되지 않습니다. 대상 저장소의 설정에 직접 병합하세요.
-- 대상 상위 경로나 lock 파일이 심볼릭 링크이면 실행을 거부합니다. 개별 스킬 경로의 심볼릭 링크는 링크 자체를 교체합니다.
-
-스크립트 검증은 Python 3와 `jq`가 있는 환경에서 실행합니다.
+Claude Code:
 
 ```sh
-python3 -B -m unittest discover -s tests -p 'test_sync_skills.py' -v
+/plugin marketplace add sehako/agent-project-scaffold
+/plugin install stupid-rabbit@stupid-rabbit-market
 ```
+
+Codex:
+
+```sh
+codex plugin marketplace add sehako/agent-project-scaffold
+```
+
+이후 `/plugin`(Claude Code) 또는 `/plugins`(Codex)에서 `stupid-rabbit`을 설치합니다. 설치한 스킬은 Claude Code에서 `/stupid-rabbit:butler`처럼 플러그인 이름을 붙여 호출합니다.
+
+- 권한 규칙(`git switch`, `git config branch.*`, `git push`, `gh pr create` 등)은 플러그인으로 배포되지 않습니다. 사용할 프로젝트의 `.claude/settings.json`과 `.codex/rules/`에 이 저장소의 설정을 직접 병합하세요.
+- Graphify 스킬은 플러그인에 포함되지 않습니다. 위의 Graphify CLI 설치 후 `graphify install`로 설치하세요.
 
 ## 저장소 구성
 
@@ -68,8 +69,11 @@ python3 -B -m unittest discover -s tests -p 'test_sync_skills.py' -v
 | --- | --- |
 | `AGENTS.md` | 에이전트용 프로젝트 작업 지침과 소통 방식 |
 | `CLAUDE.md` | Claude Code용 프로젝트 작업 지침 |
-| `.agents/skills/` | 코드 작업 워크플로 스킬 12종과 Graphify 스킬 |
-| `.claude/skills/` | 공유 스킬 링크 등을 포함한 Claude 스킬 구성 |
+| `skills/` | 플러그인으로 배포하는 코드 작업 워크플로 스킬 12종 |
+| `.claude-plugin/` | Claude Code용 플러그인 매니페스트와 마켓플레이스 |
+| `plugin.json` | Codex용 플러그인 매니페스트 |
+| `.agents/plugins/marketplace.json` | Codex용 마켓플레이스 |
+| `.agents/skills/`, `.claude/skills/` | Graphify가 설치한 Graphify 스킬 |
 | `.claude/settings.json` | Graphify 훅과 Git·GitHub 명령 권한 |
 | `.claude/output-styles/` | Claude 응답 스타일 지침 |
 | `.codex/rules/project.rules` | 일부 Git·GitHub 명령에 대한 Codex 승인 규칙 |
