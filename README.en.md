@@ -38,7 +38,7 @@ These READMEs explain the scaffold itself. After setup, delete them or replace t
 
    Ensure `graphify` is on the PATH available to your agent. The included Claude settings invoke `graphify hook-guard` before search and file-reading tools. See the [Graphify skill](.agents/skills/graphify/SKILL.md) for setup and usage details. This skill is not part of the plugin and is installed by Graphify itself.
 
-5. Install the `stupid-rabbit` plugin, then start code work with `/stupid-rabbit:butler` in Claude Code or the `butler` skill in Codex. On first use the project settings document `docs/workflow.md` does not exist, so butler tells you, and `write-profile` creates it from the repository after you approve. See [Code work workflow](#code-work-workflow) for the full flow.
+5. Install the `stupid-rabbit` plugin, then start code work with `/stupid-rabbit:butler` in Claude Code or the `stupid-rabbit:butler` skill in Codex. On first use the project settings document `docs/workflow.md` does not exist, so butler tells you, and `write-profile` creates it from the repository after you approve. See [Code work workflow](#code-work-workflow) for the full flow.
 6. Adapt the instructions and permissions to your project. Delete `README.md` and `README.en.md`, or replace their contents with your project's documentation. Then add your application code and commit and push to your new repository when ready.
 
 ## Install as a plugin
@@ -58,7 +58,7 @@ Codex:
 codex plugin marketplace add sehako/agent-project-scaffold
 ```
 
-Then install `stupid-rabbit` from `/plugin` (Claude Code) or `/plugins` (Codex). In Claude Code, installed skills are invoked with the plugin name prefix, such as `/stupid-rabbit:butler`.
+Then install `stupid-rabbit` from `/plugin` (Claude Code) or `/plugins` (Codex). In both Claude Code and Codex, installed skills carry the plugin name prefix, such as `stupid-rabbit:butler`; in Claude Code you invoke it as `/stupid-rabbit:butler`.
 
 - Permission rules (`git switch`, `git config branch.*`, `git push`, `gh pr create`, and so on) are not distributed by plugins. Merge this repository's settings into the target project's `.claude/settings.json` and `.codex/rules/` yourself.
 - The Graphify skill is not part of the plugin. Install the Graphify CLI above, then run `graphify install`.

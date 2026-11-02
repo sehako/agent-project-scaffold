@@ -38,7 +38,7 @@ AI 에이전트로 코딩할 때 프로젝트 지침, 스킬, 도구 권한을 �
 
    에이전트가 사용하는 PATH에서 `graphify`를 실행할 수 있어야 합니다. 포함된 Claude 설정은 검색 및 파일 읽기 도구를 사용하기 전에 `graphify hook-guard`를 호출합니다. 자세한 설치 및 사용 방법은 [Graphify 스킬](.agents/skills/graphify/SKILL.md)을 참고하세요. 이 스킬은 플러그인에 포함되지 않고 Graphify가 직접 설치합니다.
 
-5. 코드 작업은 `stupid-rabbit` 플러그인을 설치한 뒤 Claude Code에서 `/stupid-rabbit:butler`, Codex에서 `butler` 스킬로 시작합니다. 처음에는 프로젝트별 설정 문서 `docs/workflow.md`가 없으므로 butler가 알리고, 승인하면 `write-profile`이 저장소를 읽어 만듭니다. 자세한 흐름은 [코드 작업 워크플로](#코드-작업-워크플로)를 참고하세요.
+5. 코드 작업은 `stupid-rabbit` 플러그인을 설치한 뒤 Claude Code에서 `/stupid-rabbit:butler`, Codex에서 `stupid-rabbit:butler` 스킬로 시작합니다. 처음에는 프로젝트별 설정 문서 `docs/workflow.md`가 없으므로 butler가 알리고, 승인하면 `write-profile`이 저장소를 읽어 만듭니다. 자세한 흐름은 [코드 작업 워크플로](#코드-작업-워크플로)를 참고하세요.
 6. 프로젝트에 맞게 지침과 권한을 조정합니다. `README.md`와 `README.en.md`는 삭제하거나 새 프로젝트의 문서로 교체하세요. 이후 애플리케이션 코드를 추가하고, 준비되면 새 저장소에 커밋하고 푸시합니다.
 
 ## 플러그인으로 설치하기
@@ -58,7 +58,7 @@ Codex:
 codex plugin marketplace add sehako/agent-project-scaffold
 ```
 
-이후 `/plugin`(Claude Code) 또는 `/plugins`(Codex)에서 `stupid-rabbit`을 설치합니다. 설치한 스킬은 Claude Code에서 `/stupid-rabbit:butler`처럼 플러그인 이름을 붙여 호출합니다.
+이후 `/plugin`(Claude Code) 또는 `/plugins`(Codex)에서 `stupid-rabbit`을 설치합니다. 설치한 스킬은 Claude Code와 Codex 모두 `stupid-rabbit:butler`처럼 플러그인 이름을 붙여 호출합니다. Claude Code에서는 `/stupid-rabbit:butler`입니다.
 
 - 권한 규칙(`git switch`, `git config branch.*`, `git push`, `gh pr create` 등)은 플러그인으로 배포되지 않습니다. 사용할 프로젝트의 `.claude/settings.json`과 `.codex/rules/`에 이 저장소의 설정을 직접 병합하세요.
 - Graphify 스킬은 플러그인에 포함되지 않습니다. 위의 Graphify CLI 설치 후 `graphify install`로 설치하세요.
