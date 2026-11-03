@@ -102,7 +102,7 @@ butler (입구)
 | --- | --- | --- |
 | `butler` | 요청의 대상과 유형을 판단하고 다음 스킬로 안내합니다. | 사용자 |
 | `write-profile` | `docs/workflow.md`를 만들거나 갱신합니다. | butler(승인 후) 또는 사용자 |
-| `write-spec` | 독립된 구현 단위의 스펙을 작성하거나 수정합니다. 구현 세부는 쓰지 않습니다. | 사용자 |
+| `write-spec` | 독립된 구현 단위의 스펙을 작성하거나 수정합니다. 구현 세부는 쓰지 않습니다. | butler 또는 사용자 |
 | `write-mockup` | 화면 변화가 있을 때 목업 HTML을 만듭니다. | write-spec(승인 후) |
 | `feat-ticket` | 큰 요청을 독립된 단위로 나눠 채팅으로 안내합니다. | butler |
 | `create-worktree` | 기능 브랜치(스펙 커밋 포함)와 워크트리를 만들고 끝냅니다. | 사용자의 "스펙 커밋해" 또는 butler |
@@ -112,7 +112,7 @@ butler (입구)
 | `write-pr` | 푸시하고 PR을 만듭니다. | do-* |
 | `setup-graphify` | Graphify CLI와 스킬을 설치하고 훅 설정을 점검합니다. | 사용자 |
 
-사용자만 호출하는 스킬(`butler`, `write-spec`, `do-*`, `setup-graphify`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
+사용자만 호출하는 스킬(`butler`, `do-*`, `setup-graphify`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
 
 ### Graphify
 
