@@ -102,7 +102,7 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | --- | --- | --- |
 | `butler` | Judges the target and type of a request and points to the next skill. | You |
 | `write-profile` | Creates or updates `docs/workflow.md`. | butler (after approval) or you |
-| `write-spec` | Writes or edits the spec for one independent unit, without implementation details. | You |
+| `write-spec` | Writes or edits the spec for one independent unit, without implementation details. | butler or you |
 | `write-mockup` | Builds a mockup HTML when the screen changes. | write-spec (after approval) |
 | `feat-ticket` | Splits a large request into independent units and advises in chat. | butler |
 | `create-worktree` | Creates the feature branch (with the spec commit) and worktree, then stops. | Your "스펙 커밋해" or butler |
@@ -112,7 +112,7 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | `write-pr` | Pushes and opens the pull request. | do-* |
 | `setup-graphify` | Installs the Graphify CLI and skill and checks the hook settings. | you |
 
-The skills only you invoke (`butler`, `write-spec`, `do-*`, `setup-graphify`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
+The skills only you invoke (`butler`, `do-*`, `setup-graphify`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
 
 ### Graphify
 

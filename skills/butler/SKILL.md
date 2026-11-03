@@ -48,6 +48,6 @@ disable-model-invocation: true
 
 ## 넘기는 규칙
 
-- 사용자만 호출하는 스킬(`write-spec`, `do-feat`, `do-fix`, `do-refactor`)은 호출하지 않는다. 다음에 무엇을 호출할지와 맥락(대상, 단위, 유형)을 한 문장으로 안내한다.
-- 호출 체인 안의 스킬(`feat-ticket`, `create-worktree`, `write-profile`)은 이 스킬이 호출한다. `write-profile`은 승인을 받은 뒤, `create-worktree`는 요청과 목표 확인(fix, refactor)이나 사용자의 "스펙 커밋해"(feat) 뒤에 호출한다.
+- 사용자만 호출하는 스킬(`do-feat`, `do-fix`, `do-refactor`)은 호출하지 않는다. 다음에 무엇을 호출할지와 맥락(대상, 단위, 유형)을 한 문장으로 안내한다.
+- 호출 체인 안의 스킬(`feat-ticket`, `write-spec`, `create-worktree`, `write-profile`)은 이 스킬이 호출한다. `write-profile`은 승인을 받은 뒤, `create-worktree`는 요청과 목표 확인(fix, refactor)이나 사용자의 "스펙 커밋해"(feat) 뒤에 호출한다.
 - 어느 경로든 구현은 `do-*`가 하고, 구현이 끝난 뒤의 검증과 PR은 `do-*`가 이어서 한다. 이 스킬을 거치지 않은 직접 수정은 다루지 않는다.
