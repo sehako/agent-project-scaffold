@@ -43,7 +43,7 @@ These READMEs explain the scaffold itself. After setup, delete them or replace t
 
 ## Install as a plugin
 
-The twelve workflow skills are distributed as the `stupid-rabbit` plugin. Install it into your tool instead of copying skills into each project.
+The twelve workflow skills and the Graphify setup skill are distributed as the `stupid-rabbit` plugin. Install it into your tool instead of copying skills into each project.
 
 Claude Code:
 
@@ -61,7 +61,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 Then install `stupid-rabbit` from `/plugin` (Claude Code) or `/plugins` (Codex). In both Claude Code and Codex, installed skills carry the plugin name prefix, such as `stupid-rabbit:butler`; in Claude Code you invoke it as `/stupid-rabbit:butler`.
 
 - Permission rules (`git switch`, `git config branch.*`, `git push`, `gh pr create`, and so on) are not distributed by plugins. Merge this repository's settings into the target project's `.claude/settings.json` and `.codex/rules/` yourself.
-- The Graphify skill is not part of the plugin. Install the Graphify CLI above, then run `graphify install`.
+- The Graphify skill is not part of the plugin. If Graphify is missing, invoke `stupid-rabbit:setup-graphify` (`/stupid-rabbit:setup-graphify` in Claude Code). It installs the CLI, runs `graphify install`, and checks the hook settings in order. You still merge the hook settings yourself.
 
 ## Repository contents
 
@@ -69,7 +69,7 @@ Then install `stupid-rabbit` from `/plugin` (Claude Code) or `/plugins` (Codex).
 | --- | --- |
 | `AGENTS.md` | Project instructions and communication guidelines for agents |
 | `CLAUDE.md` | Project instructions for Claude Code |
-| `skills/` | Twelve code work workflow skills distributed as a plugin |
+| `skills/` | Twelve code work workflow skills and `setup-graphify`, distributed as a plugin |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace |
 | `plugin.json` | Codex plugin manifest |
 | `.agents/plugins/marketplace.json` | Codex marketplace |
@@ -110,8 +110,9 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | `write-comments` | Cleans comments on changed functions so they state only the behavior each function is responsible for. | do-* |
 | `check-diff` | Uses subagents to check spec conformance and unnecessary changes. | do-* |
 | `write-pr` | Pushes and opens the pull request. | do-* |
+| `setup-graphify` | Installs the Graphify CLI and skill and checks the hook settings. | you |
 
-The skills only you invoke (`butler`, `write-spec`, `do-*`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
+The skills only you invoke (`butler`, `write-spec`, `do-*`, `setup-graphify`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
 
 ### Graphify
 

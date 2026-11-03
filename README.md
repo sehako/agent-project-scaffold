@@ -43,7 +43,7 @@ AI 에이전트로 코딩할 때 프로젝트 지침, 스킬, 도구 권한을 �
 
 ## 플러그인으로 설치하기
 
-워크플로 스킬 12종은 `stupid-rabbit` 플러그인으로 배포합니다. 스킬을 프로젝트에 복사하지 않고 도구에 설치합니다.
+워크플로 스킬 12종과 Graphify 설치 스킬은 `stupid-rabbit` 플러그인으로 배포합니다. 스킬을 프로젝트에 복사하지 않고 도구에 설치합니다.
 
 Claude Code:
 
@@ -61,7 +61,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 이후 `/plugin`(Claude Code) 또는 `/plugins`(Codex)에서 `stupid-rabbit`을 설치합니다. 설치한 스킬은 Claude Code와 Codex 모두 `stupid-rabbit:butler`처럼 플러그인 이름을 붙여 호출합니다. Claude Code에서는 `/stupid-rabbit:butler`입니다.
 
 - 권한 규칙(`git switch`, `git config branch.*`, `git push`, `gh pr create` 등)은 플러그인으로 배포되지 않습니다. 사용할 프로젝트의 `.claude/settings.json`과 `.codex/rules/`에 이 저장소의 설정을 직접 병합하세요.
-- Graphify 스킬은 플러그인에 포함되지 않습니다. 위의 Graphify CLI 설치 후 `graphify install`로 설치하세요.
+- Graphify 스킬은 플러그인에 포함되지 않습니다. Graphify가 없으면 `stupid-rabbit:setup-graphify`(Claude Code에서는 `/stupid-rabbit:setup-graphify`)를 호출하세요. CLI 설치, `graphify install`, 훅 설정 점검을 순서대로 처리합니다. 훅 설정은 직접 병합해야 합니다.
 
 ## 저장소 구성
 
@@ -69,7 +69,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 | --- | --- |
 | `AGENTS.md` | 에이전트용 프로젝트 작업 지침과 소통 방식 |
 | `CLAUDE.md` | Claude Code용 프로젝트 작업 지침 |
-| `skills/` | 플러그인으로 배포하는 코드 작업 워크플로 스킬 12종 |
+| `skills/` | 플러그인으로 배포하는 코드 작업 워크플로 스킬 12종과 `setup-graphify` |
 | `.claude-plugin/` | Claude Code용 플러그인 매니페스트와 마켓플레이스 |
 | `plugin.json` | Codex용 플러그인 매니페스트 |
 | `.agents/plugins/marketplace.json` | Codex용 마켓플레이스 |
@@ -110,8 +110,9 @@ butler (입구)
 | `write-comments` | 바뀐 함수의 주석을 함수가 책임지는 행위만 남기도록 정리합니다. | do-* |
 | `check-diff` | 서브에이전트로 스펙 일치와 불필요한 변경을 검사합니다. | do-* |
 | `write-pr` | 푸시하고 PR을 만듭니다. | do-* |
+| `setup-graphify` | Graphify CLI와 스킬을 설치하고 훅 설정을 점검합니다. | 사용자 |
 
-사용자만 호출하는 스킬(`butler`, `write-spec`, `do-*`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
+사용자만 호출하는 스킬(`butler`, `write-spec`, `do-*`, `setup-graphify`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
 
 ### Graphify
 
