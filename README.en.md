@@ -103,7 +103,7 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | `butler` | Judges the target and type of a request and points to the next skill. | You |
 | `write-profile` | Creates or updates `docs/workflow.md`. | butler (after approval) or you |
 | `write-spec` | Writes or edits the spec for one independent unit, without implementation details. | butler or you |
-| `write-mockup` | Builds a mockup HTML when the screen changes. | write-spec (after approval) |
+| `write-mockup` | Builds a mockup HTML before the spec when the screen changes. | write-spec (after approval) |
 | `feat-ticket` | Splits a large request into independent units and advises in chat. | butler |
 | `create-worktree` | Creates the feature branch (with the spec commit) and worktree, then stops. | Your "스펙 커밋해" or butler |
 | `do-feat`, `do-fix`, `do-refactor` | Implement. | You (in the worktree session) |
