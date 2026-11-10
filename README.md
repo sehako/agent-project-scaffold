@@ -103,7 +103,7 @@ butler (입구)
 | `butler` | 요청의 대상과 유형을 판단하고 다음 스킬로 안내합니다. | 사용자 |
 | `write-profile` | `docs/workflow.md`를 만들거나 갱신합니다. | butler(승인 후) 또는 사용자 |
 | `write-spec` | 독립된 구현 단위의 스펙을 작성하거나 수정합니다. 구현 세부는 쓰지 않습니다. | butler 또는 사용자 |
-| `write-mockup` | 화면 변화가 있을 때 목업 HTML을 만듭니다. | write-spec(승인 후) |
+| `write-mockup` | 화면 변화가 있을 때 스펙보다 먼저 목업 HTML을 만듭니다. | write-spec(승인 후) |
 | `feat-ticket` | 큰 요청을 독립된 단위로 나눠 채팅으로 안내합니다. | butler |
 | `create-worktree` | 기능 브랜치(스펙 커밋 포함)와 워크트리를 만들고 끝냅니다. | 사용자의 "스펙 커밋해" 또는 butler |
 | `do-feat`, `do-fix`, `do-refactor` | 구현합니다. | 사용자(워크트리 세션) |
