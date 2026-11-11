@@ -60,7 +60,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 
 이후 `/plugin`(Claude Code) 또는 `/plugins`(Codex)에서 `stupid-rabbit`을 설치합니다. 설치한 스킬은 Claude Code와 Codex 모두 `stupid-rabbit:butler`처럼 플러그인 이름을 붙여 호출합니다. Claude Code에서는 `/stupid-rabbit:butler`입니다.
 
-- 권한 규칙(`git switch`, `git config branch.*`, `git push`, `gh pr create` 등)은 플러그인으로 배포되지 않습니다. 사용할 프로젝트의 `.claude/settings.json`과 `.codex/rules/`에 이 저장소의 설정을 `stupid-rabbit:setup-agent-environment`가 항목별로 확인받아 병합합니다.
+- 권한 규칙(`git switch`, `git config branch.*`, `git push`, `gh pr create` 등)은 플러그인으로 배포되지 않습니다. 사용할 프로젝트의 `.claude/settings.json`과 `.codex/rules/`에 `stupid-rabbit:setup-agent-environment`가 이 저장소의 설정을 항목별로 확인받아 병합합니다.
 - Graphify 스킬은 플러그인에 포함되지 않습니다. Graphify가 없으면 `stupid-rabbit:setup-graphify`(Claude Code에서는 `/stupid-rabbit:setup-graphify`)를 호출하세요. CLI 설치, `graphify install`, 훅 설정 점검을 순서대로 처리합니다. 훅 설정은 직접 병합해야 합니다.
 
 ## 저장소 구성
@@ -111,9 +111,9 @@ butler (입구)
 | `check-diff` | 서브에이전트로 스펙 일치와 불필요한 변경을 검사합니다. | do-* |
 | `write-pr` | 푸시하고 PR을 만듭니다. | do-* |
 | `setup-graphify` | Graphify CLI와 스킬을 설치하고 훅 설정을 점검합니다. | 사용자 |
-| `setup-agent-environment` | AGENTS.md, CLAUDE.md, 출력 스타일(attention-kind), 권한 규칙(Claude Code, Codex)을 항목별로 확인받아 설치합니다. 지침 파일이나 권한 규칙이 없으면 butler가 승인을 받고 호출합니다. | 사용자 |
+| `setup-agent-environment` | AGENTS.md, CLAUDE.md, 출력 스타일(attention-kind), 권한 규칙(Claude Code, Codex)을 항목별로 확인받아 설치합니다. | butler(승인 후) 또는 사용자 |
 
-사용자만 호출하는 스킬(`butler`, `do-*`, `setup-graphify`, `setup-agent-environment`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
+사용자만 호출하는 스킬(`butler`, `do-*`, `setup-graphify`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
 
 ### Graphify
 

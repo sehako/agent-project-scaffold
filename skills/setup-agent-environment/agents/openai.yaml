@@ -1,6 +1,3 @@
 interface:
   display_name: "에이전트 환경 설치"
   short_description: "지침 파일, 출력 스타일, 권한 규칙을 프로젝트에 설치합니다"
-
-policy:
-  allow_implicit_invocation: false
