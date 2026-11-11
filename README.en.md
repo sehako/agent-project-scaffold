@@ -69,7 +69,7 @@ Then install `stupid-rabbit` from `/plugin` (Claude Code) or `/plugins` (Codex).
 | --- | --- |
 | `AGENTS.md` | Project instructions and communication guidelines for agents |
 | `CLAUDE.md` | Project instructions for Claude Code |
-| `skills/` | Twelve code work workflow skills and `setup-graphify`, distributed as a plugin |
+| `skills/` | Twelve code work workflow skills, `setup-graphify`, and `setup-agent-files`, distributed as a plugin |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace |
 | `plugin.json` | Codex plugin manifest |
 | `.agents/plugins/marketplace.json` | Codex marketplace |
@@ -111,8 +111,9 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | `check-diff` | Uses subagents to check spec conformance and unnecessary changes. | do-* |
 | `write-pr` | Pushes and opens the pull request. | do-* |
 | `setup-graphify` | Installs the Graphify CLI and skill and checks the hook settings. | you |
+| `setup-agent-files` | Installs AGENTS.md, CLAUDE.md, and the attention-kind output style, and confirms the `outputStyle` setting. | you |
 
-The skills only you invoke (`butler`, `do-*`, `setup-graphify`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
+The skills only you invoke (`butler`, `do-*`, `setup-graphify`, `setup-agent-files`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
 
 ### Graphify
 

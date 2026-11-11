@@ -69,7 +69,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 | --- | --- |
 | `AGENTS.md` | 에이전트용 프로젝트 작업 지침과 소통 방식 |
 | `CLAUDE.md` | Claude Code용 프로젝트 작업 지침 |
-| `skills/` | 플러그인으로 배포하는 코드 작업 워크플로 스킬 12종과 `setup-graphify` |
+| `skills/` | 플러그인으로 배포하는 코드 작업 워크플로 스킬 12종과 `setup-graphify`, `setup-agent-files` |
 | `.claude-plugin/` | Claude Code용 플러그인 매니페스트와 마켓플레이스 |
 | `plugin.json` | Codex용 플러그인 매니페스트 |
 | `.agents/plugins/marketplace.json` | Codex용 마켓플레이스 |
@@ -111,8 +111,9 @@ butler (입구)
 | `check-diff` | 서브에이전트로 스펙 일치와 불필요한 변경을 검사합니다. | do-* |
 | `write-pr` | 푸시하고 PR을 만듭니다. | do-* |
 | `setup-graphify` | Graphify CLI와 스킬을 설치하고 훅 설정을 점검합니다. | 사용자 |
+| `setup-agent-files` | AGENTS.md, CLAUDE.md, 출력 스타일(attention-kind)을 설치하고 `outputStyle` 설정을 확인받습니다. | 사용자 |
 
-사용자만 호출하는 스킬(`butler`, `do-*`, `setup-graphify`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
+사용자만 호출하는 스킬(`butler`, `do-*`, `setup-graphify`, `setup-agent-files`)은 Claude Code의 `disable-model-invocation`과 Codex의 `allow_implicit_invocation: false`로 에이전트가 스스로 부르지 못하게 했습니다.
 
 ### Graphify
 
