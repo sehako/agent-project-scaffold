@@ -1,7 +1,6 @@
 ---
 name: setup-agent-environment
 description: 프로젝트의 에이전트 작업 환경을 설치한다. AGENTS.md, CLAUDE.md, Claude 출력 스타일(attention-kind)과 이 플러그인의 워크플로가 쓰는 권한 규칙(Claude Code의 permissions, Codex의 rules)을 항목별로 확인받아 설치한다. 이미 있는 파일과 설정은 덮어쓰지 않고 차이를 보여 준 뒤 사용자가 고른다. butler가 지침 파일이나 권한 규칙이 없을 때 사용자 승인을 받고 호출하며, 사용자가 에이전트 환경 설정을 요청할 때도 사용한다. 프로젝트 전용 규칙 작성, 코드 수정에는 사용하지 않는다.
-disable-model-invocation: true
 ---
 
 # 에이전트 환경 설치

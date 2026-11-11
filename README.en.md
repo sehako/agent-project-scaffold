@@ -111,9 +111,9 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | `check-diff` | Uses subagents to check spec conformance and unnecessary changes. | do-* |
 | `write-pr` | Pushes and opens the pull request. | do-* |
 | `setup-graphify` | Installs the Graphify CLI and skill and checks the hook settings. | you |
-| `setup-agent-environment` | Installs AGENTS.md, CLAUDE.md, the attention-kind output style, and the permission rules (Claude Code, Codex), confirming each item. butler calls it with your approval when the instruction files or permission rules are missing. | you |
+| `setup-agent-environment` | Installs AGENTS.md, CLAUDE.md, the attention-kind output style, and the permission rules (Claude Code, Codex), confirming each item. | butler (after approval) or you |
 
-The skills only you invoke (`butler`, `do-*`, `setup-graphify`, `setup-agent-environment`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
+The skills only you invoke (`butler`, `do-*`, `setup-graphify`) are kept from being invoked by the agent on its own through `disable-model-invocation` in Claude Code and `allow_implicit_invocation: false` in Codex.
 
 ### Graphify
 
