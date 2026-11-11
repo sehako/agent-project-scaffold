@@ -1,0 +1,6 @@
+interface:
+  display_name: "에이전트 지침 파일 설치"
+  short_description: "AGENTS.md, CLAUDE.md, 출력 스타일을 프로젝트에 설치합니다"
+
+policy:
+  allow_implicit_invocation: false
