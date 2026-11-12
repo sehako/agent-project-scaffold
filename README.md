@@ -87,7 +87,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 
 ```text
 butler (입구)
-├─ feat      write-spec → "스펙 커밋해" → create-worktree → [새 세션] do-feat
+├─ feat      write-spec(승인) → create-worktree → [새 세션] do-feat
 ├─ fix       요청·목표 확인 → create-worktree → [새 세션] do-fix
 └─ refactor  요청·목표 확인 → create-worktree → [새 세션] do-refactor
 끝은 같습니다: write-comments → check-diff → 수정 커밋 → write-pr
@@ -105,7 +105,7 @@ butler (입구)
 | `write-spec` | 독립된 구현 단위의 스펙을 작성하거나 수정합니다. 구현 세부는 쓰지 않습니다. | butler 또는 사용자 |
 | `write-mockup` | 화면 변화가 있을 때 스펙보다 먼저 목업 HTML을 만듭니다. | write-spec(승인 후) |
 | `feat-ticket` | 큰 요청을 독립된 단위로 나눠 채팅으로 안내합니다. | butler |
-| `create-worktree` | 현재 브랜치에 스펙 산출물을 커밋한 뒤 그 커밋에서 분기한 워크트리를 만들고 끝냅니다. | 사용자의 "스펙 커밋해" 또는 butler |
+| `create-worktree` | 기능 브랜치(스펙 커밋 포함)와 워크트리를 만들고 끝냅니다. | butler(스펙 승인 또는 목표 확인 후) |
 | `do-feat`, `do-fix`, `do-refactor` | 구현합니다. | 사용자(워크트리 세션) |
 | `write-comments` | 바뀐 함수의 주석을 함수가 책임지는 행위만 남기도록 정리합니다. | do-* |
 | `check-diff` | 서브에이전트로 스펙 일치와 불필요한 변경을 검사합니다. | do-* |
