@@ -105,7 +105,7 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | `write-spec` | Writes or edits the spec for one independent unit, without implementation details. | butler or you |
 | `write-mockup` | Builds a mockup HTML before the spec when the screen changes. | write-spec (after approval) |
 | `feat-ticket` | Splits a large request into independent units and advises in chat. | butler |
-| `create-worktree` | Creates the feature branch (with the spec commit) and worktree, then stops. | Your "스펙 커밋해" or butler |
+| `create-worktree` | Commits the spec artifacts on the current branch, creates a worktree branched from that commit, then stops. | Your "스펙 커밋해" or butler |
 | `do-feat`, `do-fix`, `do-refactor` | Implement. | You (in the worktree session) |
 | `write-comments` | Cleans comments on changed functions so they state only the behavior each function is responsible for. | do-* |
 | `check-diff` | Uses subagents to check spec conformance and unnecessary changes. | do-* |
