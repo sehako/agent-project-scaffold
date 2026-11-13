@@ -69,7 +69,7 @@ Then install `stupid-rabbit` from `/plugin` (Claude Code) or `/plugins` (Codex).
 | --- | --- |
 | `AGENTS.md` | Project instructions and communication guidelines for agents |
 | `CLAUDE.md` | Project instructions for Claude Code |
-| `skills/` | Twelve code work workflow skills, `setup-graphify`, and `setup-agent-environment`, distributed as a plugin |
+| `skills/` | Thirteen code work workflow skills, `setup-graphify`, and `setup-agent-environment`, distributed as a plugin |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace |
 | `plugin.json` | Codex plugin manifest |
 | `.agents/plugins/marketplace.json` | Codex marketplace |
@@ -90,13 +90,13 @@ butler (entry point)
 ├─ feat      write-spec (approval) → create-worktree → [new session] do-feat
 ├─ fix       confirm request and goal → create-worktree → [new session] do-fix
 └─ refactor  confirm request and goal → create-worktree → [new session] do-refactor
-Every path ends the same way: write-comments → check-diff → fix commits → write-pr
+Every path ends the same way: write-comments → check-diff → fix commits → deliver-work
 ```
 
 - feat also covers changes to existing features and refactors that need a spec change. Its target is one independent implementation unit (one backend API, one frontend screen, or one batch step). `feat-ticket` splits larger requests and advises in chat.
 - `create-worktree` only creates the branch and worktree, then stops. butler leaves a recommended prompt with what was agreed, and you start a new session at that path and invoke a `do-*` skill with that prompt.
 - Project-specific information (what counts as one independent feature per target, required spec items, documents to read, verification commands, and common principles) lives in `docs/workflow.md`, which the skills read.
-- The workflow pushes and opens the pull request, and never merges.
+- The workflow follows `.agent-workflow.json`: `pr` (default), `local-merge`, or `pr-merge`.
 
 | Skill | What it does | Invoked by |
 | --- | --- | --- |
@@ -132,3 +132,5 @@ Example commit message:
 ```text
 chore(scaffold): 에이전트 작업 지침과 스킬 및 개발 환경 설정 추가
 ```
+
+`setup-agent-environment` creates `.agent-workflow.json` and confirms permissions for the selected mode. `mergeMethod` supports `squash` (default) and `merge`. Existing deny rules require approval before removal. Auto-merge scheduling is reported separately from completed merging.

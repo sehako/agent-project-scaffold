@@ -43,7 +43,7 @@ AI 에이전트로 코딩할 때 프로젝트 지침, 스킬, 도구 권한을 �
 
 ## 플러그인으로 설치하기
 
-워크플로 스킬 12종과 Graphify 설치 스킬은 `stupid-rabbit` 플러그인으로 배포합니다. 스킬을 프로젝트에 복사하지 않고 도구에 설치합니다.
+워크플로 스킬 13종과 Graphify 설치 스킬은 `stupid-rabbit` 플러그인으로 배포합니다. 스킬을 프로젝트에 복사하지 않고 도구에 설치합니다.
 
 Claude Code:
 
@@ -69,7 +69,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 | --- | --- |
 | `AGENTS.md` | 에이전트용 프로젝트 작업 지침과 소통 방식 |
 | `CLAUDE.md` | Claude Code용 프로젝트 작업 지침 |
-| `skills/` | 플러그인으로 배포하는 코드 작업 워크플로 스킬 12종과 `setup-graphify`, `setup-agent-environment` |
+| `skills/` | 플러그인으로 배포하는 코드 작업 워크플로 스킬 13종과 `setup-graphify`, `setup-agent-environment` |
 | `.claude-plugin/` | Claude Code용 플러그인 매니페스트와 마켓플레이스 |
 | `plugin.json` | Codex용 플러그인 매니페스트 |
 | `.agents/plugins/marketplace.json` | Codex용 마켓플레이스 |
@@ -90,13 +90,13 @@ butler (입구)
 ├─ feat      write-spec(승인) → create-worktree → [새 세션] do-feat
 ├─ fix       요청·목표 확인 → create-worktree → [새 세션] do-fix
 └─ refactor  요청·목표 확인 → create-worktree → [새 세션] do-refactor
-끝은 같습니다: write-comments → check-diff → 수정 커밋 → write-pr
+끝은 같습니다: write-comments → check-diff → 수정 커밋 → deliver-work
 ```
 
 - feat은 기존 기능의 변경과 스펙 수정이 필요한 리팩토링도 맡습니다. 대상은 독립된 구현 단위 하나(백엔드 API 하나, 프런트엔드 화면 하나, 배치 Step 하나)이고, 큰 요청은 `feat-ticket`이 채팅으로 나눠 안내합니다.
 - `create-worktree`는 브랜치와 워크트리를 만들기만 하고 끝납니다. butler가 합의한 내용을 담은 추천 프롬프트를 남기면, 사용자가 그 경로에서 새 세션을 시작해 이 프롬프트로 `do-*` 스킬을 호출합니다.
 - 프로젝트마다 달라지는 정보(대상별 독립된 기능의 정의, 스펙 필수 항목, 읽을 문서, 검증 명령, 공통 원칙)는 `docs/workflow.md`에 두고 스킬이 읽습니다.
-- 푸시와 PR 생성까지만 하고 머지하지 않습니다.
+- `.agent-workflow.json`의 `finishMode`에 따라 PR 생성, 로컬 병합, PR 생성 후 원격 병합을 수행합니다. 설정이 없으면 PR 생성까지만 합니다.
 
 | 스킬 | 하는 일 | 호출 |
 | --- | --- | --- |
@@ -109,7 +109,8 @@ butler (입구)
 | `do-feat`, `do-fix`, `do-refactor` | 구현합니다. | 사용자(워크트리 세션) |
 | `write-comments` | 바뀐 함수의 주석을 함수가 책임지는 행위만 남기도록 정리합니다. | do-* |
 | `check-diff` | 서브에이전트로 스펙 일치와 불필요한 변경을 검사합니다. | do-* |
-| `write-pr` | 푸시하고 PR을 만듭니다. | do-* |
+| `deliver-work` | 프로젝트 설정에 따라 PR 생성이나 병합을 수행합니다. | do-* |
+| `write-pr` | 푸시하고 PR을 만듭니다. | deliver-work 또는 사용자 |
 | `setup-graphify` | Graphify CLI와 스킬을 설치하고 훅 설정을 점검합니다. | 사용자 |
 | `setup-agent-environment` | AGENTS.md, CLAUDE.md, 출력 스타일(attention-kind), 권한 규칙(Claude Code, Codex)을 항목별로 확인받아 설치합니다. | butler(승인 후) 또는 사용자 |
 
@@ -119,7 +120,7 @@ butler (입구)
 
 - **Graphify:** 프로젝트 내용으로 지식 그래프를 만들고 조회합니다.
 
-Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktree 생성, 푸시, PR 생성·조회 등 일부 Git·GitHub 작업을 허용하고, 강제 푸시, 삭제 푸시, `main`·`master`로의 푸시, PR 머지는 막습니다. 이 규칙은 명령어 문자열만 비교하므로 `git -C . push`처럼 다른 형태로 쓴 명령은 걸리지 않습니다. 보안 경계가 아닙니다. Codex는 규칙이 접두사만 비교해 인자를 좁힐 수 없어서 `git push`가 승인을 묻도록 설정했습니다. 이 구성을 다른 프로젝트에 적용할 때 권한을 검토하세요.
+Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktree 생성, 푸시, PR 생성·조회 등 일부 Git·GitHub 작업을 허용하고, 강제 푸시, 삭제 푸시, `main`·`master`로의 푸시, 기본 `pr` 모드에서는 PR 머지를 막습니다. 병합 모드를 설치할 때 해당 권한을 함께 조정합니다. 이 규칙은 명령어 문자열만 비교하므로 `git -C . push`처럼 다른 형태로 쓴 명령은 걸리지 않습니다. 보안 경계가 아닙니다. Codex는 규칙이 접두사만 비교해 인자를 좁힐 수 없어서 `git push`가 승인을 묻도록 설정했습니다. 이 구성을 다른 프로젝트에 적용할 때 권한을 검토하세요.
 
 ## 작업 규칙
 
@@ -140,3 +141,5 @@ chore(scaffold): 에이전트 작업 지침과 스킬 및 개발 환경 설정 �
 Claude는 플러그인의 planner·reviewer를 사용합니다. Codex는 `setup-agent-environment`로 두 역할 템플릿을 프로젝트의 `.codex/agents/`에 설치한 뒤 새 세션을 시작합니다. 모델은 해당 역할 정의에서 변경합니다.
 
 설계 스킬을 직접 호출해도 planner에 위임합니다. 질문과 승인은 메인이 전달합니다. check-diff는 reviewer 두 개로 스펙·슬롭을 각각 검사하며, 수정 후 다시 검사합니다. 역할 또는 모델이 없으면 해당 단계를 멈추고 보고합니다. 실행 화면에서 실제 모델을 확인하세요.
+
+작업 전달 설정은 `setup-agent-environment`가 생성합니다. `finishMode`는 `pr`, `local-merge`, `pr-merge`이며 `mergeMethod`는 `squash`(기본), `merge`입니다. 병합 모드의 권한은 설치 시 함께 확인하며, 기존 금지를 임의로 제거하지 않습니다. 자동 병합 예약은 병합 완료와 구분해 보고합니다.
