@@ -132,3 +132,11 @@ Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktre
 ```text
 chore(scaffold): 에이전트 작업 지침과 스킬 및 개발 환경 설정 추가
 ```
+
+## 역할별 모델
+
+메인은 Codex `codex -m gpt-6.1-sol`, Claude Code `claude --model sonnet`으로 시작합니다. 설계와 독립 검토는 Astra 또는 Opus에 위임하고 구현·테스트·수정·PR은 메인이 수행합니다. 메인 모델은 자동 변경되지 않습니다.
+
+Claude는 플러그인의 planner·reviewer를 사용합니다. Codex는 `setup-agent-environment`로 두 역할 템플릿을 프로젝트의 `.codex/agents/`에 설치한 뒤 새 세션을 시작합니다. 모델은 해당 역할 정의에서 변경합니다.
+
+설계 스킬을 직접 호출해도 planner에 위임합니다. 질문과 승인은 메인이 전달합니다. check-diff는 reviewer 두 개로 스펙·슬롭을 각각 검사하며, 수정 후 다시 검사합니다. 역할 또는 모델이 없으면 해당 단계를 멈추고 보고합니다. 실행 화면에서 실제 모델을 확인하세요.
