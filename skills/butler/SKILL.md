@@ -26,7 +26,7 @@ disable-model-invocation: true
 
 ### 0. 에이전트 환경 확인
 
-`AGENTS.md`, `CLAUDE.md`, 사용 중인 도구의 권한 규칙(Claude Code는 `.claude/settings.json`의 `permissions`, Codex는 `.codex/rules/`) 중 없는 것이 있으면 사용자에게 알리고 승인받아 `setup-agent-environment`를 호출한다. 승인하지 않으면 중단하지 않고 1단계로 간다. 이미 있는 파일이 템플릿과 다른 것은 의도한 설정일 수 있으므로 묻지 않는다. 한 세션에서 거절했으면 다시 묻지 않는다.
+`.agent-workflow.json`, `AGENTS.md`, `CLAUDE.md`, 사용 중인 도구의 권한 규칙(Claude Code는 `.claude/settings.json`의 `permissions`, Codex는 `.codex/rules/`) 중 없는 것이 있으면 사용자에게 알리고 승인받아 `setup-agent-environment`를 호출한다. 승인하지 않으면 중단하지 않고 1단계로 간다. 이미 있는 파일이 템플릿과 다른 것은 의도한 설정일 수 있으므로 묻지 않는다. 한 세션에서 거절했으면 다시 묻지 않는다.
 
 Codex에서 설계·검토 역할이 로드되지 않았다면 `setup-agent-environment`의 역할 설치 항목을 안내한다. 설치를 건너뛰면 해당 역할이 필요한 단계는 진행하지 않는다.
 

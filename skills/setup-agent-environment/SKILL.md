@@ -9,6 +9,7 @@ description: 프로젝트의 에이전트 작업 환경을 설치한다. AGENTS.
 
 | 항목 | 설치 위치 | 템플릿 | 비고 |
 | --- | --- | --- | --- |
+| 작업 전달 | `.agent-workflow.json` | `agent-workflow.json` | 마무리 모드와 병합 방식을 선택한다. |
 | 지침 | `AGENTS.md` | `AGENTS.template.md` | 출력 스타일이 없는 에이전트용이라 `Communication Style`을 포함한다. |
 | 지침 | `CLAUDE.md` | `CLAUDE.template.md` | `Communication Style`을 뺐다. 출력 스타일과 중복되지 않게 한 것이므로 `@AGENTS.md`로 바꾸지 않는다. |
 | 출력 스타일 | `.claude/output-styles/attention-kind.md` | `attention-kind.md` | Claude Code 전용이다. |
@@ -23,7 +24,7 @@ Claude 역할은 플러그인의 `agents/`에서 제공한다. 역할 설치는 
 
 - 이미 있는 파일과 설정을 확인 없이 덮어쓰지 않는다.
 - 역할 TOML은 통째로 설치하며 다르면 건너뛰기 또는 교체 중에서 선택한다. 기본값은 건너뛰기다.
-- 템플릿 내용을 고치거나 프로젝트 전용 규칙을 끼워 넣지 않는다.
+- 템플릿에 임의의 프로젝트 전용 규칙을 끼워 넣지 않는다. 작업 전달 설정과 모드별 권한은 아래 절차에 따라 조정한다.
 - 위 표의 위치와 `outputStyle` 설정 외에는 수정하지 않는다.
 - 항목마다 사용자가 설치 여부를 정한다. 쓰지 않는 도구(Claude Code나 Codex)의 항목은 건너뛸 수 있다.
 
@@ -47,7 +48,7 @@ Claude 역할은 플러그인의 `agents/`에서 제공한다. 역할 설치는 
 
 Claude Code의 권한은 `allow`와 `deny`를 나눠 묻는다.
 
-- `deny`(강제 푸시, 기본 브랜치 푸시, PR 머지 금지)는 안전장치이므로 기본값을 추가로 하고 따로 보여 준다.
+- `deny`(강제 푸시, 기본 브랜치 푸시, 기본 모드의 PR 머지 금지)는 안전장치이므로 기본값을 추가로 하고 따로 보여 준다.
 - `allow`는 이 플러그인의 워크플로가 쓰는 git, gh 명령의 사전 승인이다. `git config branch.*`는 `create-worktree`가 기준 브랜치를 기록하는 데 쓴다는 이유를 함께 알린다.
 - 병합은 템플릿에만 있는 항목을 `allow`, `deny` 배열에 더하는 것이다. 기존 항목은 지우거나 바꾸지 않는다. 기존 `allow`가 템플릿의 `deny`와 충돌하면 알리고 사용자가 정한다.
 - 파일이 없으면 `permissions`만 담아 새로 만든다.
@@ -74,3 +75,11 @@ Claude Code의 권한은 `allow`와 `deny`를 나눠 묻는다.
 ### 7. 보고
 
 항목마다 상태(새로 만듦, 병합함, 교체함, 건너뜀)를 한 줄씩 알린다. 역할 정의, 출력 스타일과 권한 설정은 새 세션부터 적용된다고 덧붙이고, 프로젝트 전용 규칙은 `write-profile`로 `docs/workflow.md`에 두라고 안내한다.
+
+## 작업 전달 설정과 권한
+
+설치 계획에서 `finishMode`를 `pr`(기본), `local-merge`, `pr-merge` 중 선택받는다. 병합 모드의 `mergeMethod`는 `squash`(기본), `merge` 중 선택받는다. 설정의 의미와 실행 절차는 `../deliver-work/SKILL.md`를 따른다. 이 JSON 템플릿은 선택한 값으로 채우는 예외다. 기존 설정은 그대로 유지하며 변경 요청이 있으면 차이를 보여 주고 반영한다.
+
+`pr`는 기존 권한 템플릿을 유지한다. `local-merge`는 로컬 병합 권한, `pr-merge`는 PR 조회와 병합 권한을 설치 계획에 함께 제시한다. 승인된 병합 모드에 한해 Claude allow에 `Bash(git merge *)` 또는 `Bash(gh pr merge *)`를 추가하고 Codex에는 해당 명령 접두사의 allow 규칙을 설치한다. `pr-merge`에서는 템플릿의 PR 병합 deny/forbidden 규칙을 제외한다. 이미 설치된 병합 금지 규칙은 충돌 내용을 보여 주고 동의받은 경우에만 제거한다. 다른 금지 규칙은 유지한다. 모드를 pr로 되돌릴 때는 이 설치가 추가한 병합 허용 규칙의 제거와 기본 금지 복원을 함께 제시한다.
+
+기존 `docs/workflow.md`에 일괄 병합 금지가 있으면 충돌을 알리고 `write-profile`로 갱신하도록 안내한다. 임의로 기존 프로젝트 지침을 변경하지 않는다.

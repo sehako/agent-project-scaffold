@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stupid-rabbit",
-  "description": "요청을 스펙, 구현, 주석 정리, 변경 검사, PR로 이어 주는 코드 작업 워크플로 스킬 모음",
+  "description": "요청을 스펙, 구현, 주석 정리, 변경 검사, PR 또는 병합으로 이어 주는 코드 작업 워크플로 스킬 모음",
   "author": { "name": "sehako" }
 }
