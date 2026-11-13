@@ -14,10 +14,15 @@ description: 프로젝트의 에이전트 작업 환경을 설치한다. AGENTS.
 | 출력 스타일 | `.claude/output-styles/attention-kind.md` | `attention-kind.md` | Claude Code 전용이다. |
 | 권한 | `.claude/settings.json`의 `permissions` | `claude-permissions.json` | Claude Code 전용이다. 배열에 항목을 합친다. |
 | 권한 | `.codex/rules/stupid-rabbit.rules` | `stupid-rabbit.rules` | Codex 전용이다. 파일 하나를 통째로 둔다. |
+| Codex 설계 역할 | `.codex/agents/stupid-rabbit-planner.toml` | `stupid-rabbit-planner.toml` | 기존 파일과 다르면 건너뛰기 또는 교체를 선택한다. |
+| Codex 검토 역할 | `.codex/agents/stupid-rabbit-reviewer.toml` | `stupid-rabbit-reviewer.toml` | 기존 파일과 다르면 건너뛰기 또는 교체를 선택한다. |
+
+Claude 역할은 플러그인의 `agents/`에서 제공한다. 역할 설치는 메인 세션 모델을 변경하지 않는다. Codex 역할 설치 후 새 세션에서 역할이 로드되는지 확인한다.
 
 ## 원칙
 
 - 이미 있는 파일과 설정을 확인 없이 덮어쓰지 않는다.
+- 역할 TOML은 통째로 설치하며 다르면 건너뛰기 또는 교체 중에서 선택한다. 기본값은 건너뛰기다.
 - 템플릿 내용을 고치거나 프로젝트 전용 규칙을 끼워 넣지 않는다.
 - 위 표의 위치와 `outputStyle` 설정 외에는 수정하지 않는다.
 - 항목마다 사용자가 설치 여부를 정한다. 쓰지 않는 도구(Claude Code나 Codex)의 항목은 건너뛸 수 있다.
@@ -49,7 +54,7 @@ Claude Code의 권한은 `allow`와 `deny`를 나눠 묻는다.
 
 ### 4. 설치
 
-확정된 대로 파일을 만들거나 고친다. 필요한 디렉터리(`.claude/output-styles/`, `.codex/rules/`)가 없으면 만든다. JSON은 기존 키와 들여쓰기를 유지한다.
+확정된 대로 파일을 만들거나 고친다. 필요한 디렉터리(`.claude/output-styles/`, `.codex/rules/`, `.codex/agents/`)가 없으면 만든다. JSON은 기존 키와 들여쓰기를 유지한다.
 
 ### 5. 출력 스타일 설정
 
@@ -68,4 +73,4 @@ Claude Code의 권한은 `allow`와 `deny`를 나눠 묻는다.
 
 ### 7. 보고
 
-항목마다 상태(새로 만듦, 병합함, 교체함, 건너뜀)를 한 줄씩 알린다. 출력 스타일과 권한 설정은 새 세션부터 적용된다고 덧붙이고, 프로젝트 전용 규칙은 `write-profile`로 `docs/workflow.md`에 두라고 안내한다.
+항목마다 상태(새로 만듦, 병합함, 교체함, 건너뜀)를 한 줄씩 알린다. 역할 정의, 출력 스타일과 권한 설정은 새 세션부터 적용된다고 덧붙이고, 프로젝트 전용 규칙은 `write-profile`로 `docs/workflow.md`에 두라고 안내한다.
