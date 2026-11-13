@@ -37,6 +37,7 @@
       "Bash(git worktree add *)",
       "Bash(git switch *)",
       "Bash(git config branch.*)",
+      "Bash(git config --local branch.*)",
       "Bash(git push -u origin *)",
       "Bash(git push origin *)",
       "Bash(gh pr create *)",

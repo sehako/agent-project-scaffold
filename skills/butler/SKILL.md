@@ -30,6 +30,8 @@ disable-model-invocation: true
 
 Codex에서 설계·검토 역할이 로드되지 않았다면 `setup-agent-environment`의 역할 설치 항목을 안내한다. 설치를 건너뛰면 해당 역할이 필요한 단계는 진행하지 않는다.
 
+Codex의 `.codex/config.toml`이 없거나 사용자가 반복 승인 문제를 말하면 `setup-agent-environment`의 자율 실행 설정을 안내한다. 사용자가 이미 설정 적용을 요청했으면 같은 승인을 다시 묻지 않는다. 검토만 요청한 경우에는 설치하지 않는다.
+
 ### 1. 프로필 확인
 
 `docs/workflow.md`를 읽는다. 다음 중 하나이면 사용자에게 알리고 승인받아 `write-profile`을 호출한다. 승인하지 않으면 중단한다.

@@ -1,0 +1,7 @@
+# 승인된 작업은 프로젝트 안에서 자율 실행하고, 경계 밖 작업만 승인을 요청한다.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+# 의존성 설치, 테스트와 GitHub 접근 때마다 네트워크 승인을 반복하지 않는다.
+network_access = true
