@@ -119,7 +119,9 @@ The skills only you invoke (`butler`, `do-*`, `setup-graphify`) are kept from be
 
 - **Graphify:** build and query a knowledge graph of project content.
 
-The Codex rules and Claude settings allow selected Git and GitHub operations, including staging, committing, switching branches, creating worktrees, pushing, and creating or viewing pull requests. They block force pushes, delete pushes, pushes to `main` or `master`, and merging pull requests. The rules compare command text only, so a command written another way, such as `git -C . push`, is not matched. They are not a security boundary. Codex rules match only a command prefix and cannot narrow arguments, so `git push` prompts for approval there. Review these permissions when adapting the scaffold.
+The Codex rules and Claude settings preapprove staging, commits, branch switches, worktree creation, local Git configuration, origin pushes, and PR creation and viewing. Force pushes, delete pushes, and pushes to `main` or `master` remain prohibited; PR merges are prohibited in the default `pr` mode. Codex permits all `git config --local` operations. Prefix rules check standard command forms but cannot block every option order or refspec. Skills must also check push arguments and destinations. These rules are not a security boundary.
+
+`setup-agent-environment` also installs `.codex/config.toml` with `workspace-write`, `on-request`, and `network_access = true`. Project file operations and network-dependent commands run without repeated approval. Protected `.git`, `.agents`, and `.codex` paths and files outside the workspace may still require approval. Start a new session in each worktree. Existing approved installation scope does not require another confirmation. Settings apply to new sessions and remain subject to runtime overrides and managed policy. See the [official approval documentation](https://learn.chatgpt.com/docs/agent-approvals-security).
 
 ## Conventions
 

@@ -15,6 +15,7 @@ description: 프로젝트의 에이전트 작업 환경을 설치한다. AGENTS.
 | 출력 스타일 | `.claude/output-styles/attention-kind.md` | `attention-kind.md` | Claude Code 전용이다. |
 | 권한 | `.claude/settings.json`의 `permissions` | `claude-permissions.json` | Claude Code 전용이다. 배열에 항목을 합친다. |
 | 권한 | `.codex/rules/stupid-rabbit.rules` | `stupid-rabbit.rules` | Codex 전용이다. 파일 하나를 통째로 둔다. |
+| Codex 자율 실행 | `.codex/config.toml` | `codex-config.toml` | 프로젝트 파일 쓰기와 네트워크 사용을 허용하고 경계 밖 작업은 승인을 요청한다. 기존 TOML의 해당 키만 병합한다. |
 | Codex 설계 역할 | `.codex/agents/stupid-rabbit-planner.toml` | `stupid-rabbit-planner.toml` | 기존 파일과 다르면 건너뛰기 또는 교체를 선택한다. |
 | Codex 검토 역할 | `.codex/agents/stupid-rabbit-reviewer.toml` | `stupid-rabbit-reviewer.toml` | 기존 파일과 다르면 건너뛰기 또는 교체를 선택한다. |
 
@@ -27,12 +28,13 @@ Claude 역할은 플러그인의 `agents/`에서 제공한다. 역할 설치는 
 - 템플릿에 임의의 프로젝트 전용 규칙을 끼워 넣지 않는다. 작업 전달 설정과 모드별 권한은 아래 절차에 따라 조정한다.
 - 위 표의 위치와 `outputStyle` 설정 외에는 수정하지 않는다.
 - 항목마다 사용자가 설치 여부를 정한다. 쓰지 않는 도구(Claude Code나 Codex)의 항목은 건너뛸 수 있다.
+- 사용자가 적용 범위와 변경을 이미 승인했으면 같은 내용을 다시 확인하지 않는다. 승인된 작업의 일반 파일 생성·수정과 구현 세부는 에이전트가 진행한다. 새 결정이나 기존 설정과의 충돌만 묻는다.
 
 ## 절차
 
 ### 1. 현재 상태 확인
 
-저장소 루트에서 위 표의 설치 위치가 있는지 읽는다. `.claude/settings.json`은 `permissions`와 `outputStyle`을 읽는다. 명령은 실행하지 않는다.
+저장소 루트에서 위 표의 설치 위치가 있는지 읽는다. `.claude/settings.json`은 `permissions`와 `outputStyle`, `.codex/config.toml`은 `approval_policy`, `sandbox_mode`, `sandbox_workspace_write`를 읽는다. 다른 `.codex/rules/*.rules`에 기존 push prompt나 금지 규칙이 있는지도 확인한다. 명령은 실행하지 않는다.
 
 ### 2. 설치 계획 확인
 
@@ -49,13 +51,23 @@ Claude 역할은 플러그인의 `agents/`에서 제공한다. 역할 설치는 
 Claude Code의 권한은 `allow`와 `deny`를 나눠 묻는다.
 
 - `deny`(강제 푸시, 기본 브랜치 푸시, 기본 모드의 PR 머지 금지)는 안전장치이므로 기본값을 추가로 하고 따로 보여 준다.
-- `allow`는 이 플러그인의 워크플로가 쓰는 git, gh 명령의 사전 승인이다. `git config branch.*`는 `create-worktree`가 기준 브랜치를 기록하는 데 쓴다는 이유를 함께 알린다.
+- `allow`는 이 플러그인의 워크플로가 쓰는 git, gh 명령의 사전 승인이다. `git config --local branch.*`는 `create-worktree`가 기준 브랜치를 기록하는 데 쓴다는 이유를 함께 알린다.
 - 병합은 템플릿에만 있는 항목을 `allow`, `deny` 배열에 더하는 것이다. 기존 항목은 지우거나 바꾸지 않는다. 기존 `allow`가 템플릿의 `deny`와 충돌하면 알리고 사용자가 정한다.
 - 파일이 없으면 `permissions`만 담아 새로 만든다.
+
+Codex는 다음을 한 묶음으로 제시한다.
+
+- `codex-config.toml`의 `workspace-write`, `on-request`, `network_access = true`로 프로젝트 안의 파일 작업·명령·네트워크 사용을 자율 실행한다. 네트워크는 의존성 설치와 GitHub 접근 등에 쓰이며 외부 통신이 허용된다는 점을 알린다.
+- rules는 스테이징·커밋·워크트리 생성·로컬 Git 설정·origin 푸시·PR 생성과 조회를 사전 승인한다. `git config --local`은 브랜치 메타데이터 외의 로컬 설정도 허용하며 전역 설정은 사전 승인하지 않는다.
+- 기존 `git push` prompt는 allow보다 우선하므로 새 파일을 추가하는 것만으로 해결되지 않는다. 이전 설치의 해당 prompt를 제거하는 변경을 함께 제시하고, 다른 사용자 규칙은 보존한다. 이미 승인된 자율성 변경에 포함된 경우 재확인하지 않는다.
+- 접두사 규칙만으로 모든 푸시 인자를 차단할 수는 없다. 강제·삭제·기본 브랜치 푸시 금지는 표준 형태의 forbidden 규칙과 `write-pr`의 인자 확인을 함께 따른다. 완전한 보안 경계라고 설명하지 않는다.
+- `.git`, `.agents`, `.codex` 보호 경로와 프로젝트 밖 경로, 관리자가 강제한 제한은 별도 승인이 남을 수 있다. 워크트리는 그 경로에서 새 세션을 시작한다. 외부 쓰기 경로가 꼭 필요하면 실제 경로만 `sandbox_workspace_write.writable_roots`에 추가하는 계획을 제시하며 홈 전체를 허용하지 않는다.
 
 ### 4. 설치
 
 확정된 대로 파일을 만들거나 고친다. 필요한 디렉터리(`.claude/output-styles/`, `.codex/rules/`, `.codex/agents/`)가 없으면 만든다. JSON은 기존 키와 들여쓰기를 유지한다.
+
+`.codex/config.toml`은 위 세 키만 병합하고 모델·역할·기존 쓰기 경로 등 다른 설정은 보존한다. 사용자 전역 설정은 바꾸지 않는다. 보호 경로 쓰기가 거부되면 도구의 승인 절차로 재시도하고 우회하지 않는다. 현재 세션의 실행 정책이 즉시 바뀐다고 보고하지 않는다.
 
 ### 5. 출력 스타일 설정
 

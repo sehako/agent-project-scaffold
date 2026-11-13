@@ -1,11 +1,13 @@
 # 이 프로젝트의 Git 상태 확인·스테이징·커밋·브랜치 전환·worktree 생성과 PR 조회·생성을 사전 승인한다.
-# 규칙은 명령어의 앞부분(접두사)만 비교하므로 인자를 좁힐 수 없는 명령(git push, git config)은
-# 사전 승인하지 않는다. git push는 승인을 묻고, git config는 기본 승인 절차를 따른다.
+# 로컬 Git 설정과 origin 푸시도 사전 승인한다. 전역 설정은 허용하지 않는다.
+# 접두사 규칙은 모든 인자 조합을 검사하지 않는다. 강제·삭제·기본 브랜치 푸시 금지는
+# 아래의 표준 명령 형태 검사와 스킬 지침을 함께 따른다. 보안 경계로 사용하지 않는다.
 prefix_rule(pattern=["git", "status"], decision="allow")
 prefix_rule(pattern=["git", "diff"], decision="allow")
 prefix_rule(pattern=["git", "add"], decision="allow")
 prefix_rule(pattern=["git", "commit"], decision="allow")
 prefix_rule(pattern=["git", "worktree", "add"], decision="allow")
+prefix_rule(pattern=["git", "config", "--local"], decision="allow")
 prefix_rule(
     pattern=["git", "switch"],
     decision="allow",
@@ -23,13 +25,19 @@ prefix_rule(
     not_match=["git switch -c feat/x"],
 )
 
-# 푸시는 같은 이름의 원격 브랜치로만 한다. 인자를 확인해 승인한다.
+# 푸시는 같은 이름의 원격 브랜치로만 한다. write-pr이 브랜치와 인자를 확인한다.
 prefix_rule(
-    pattern=["git", "push"],
-    decision="prompt",
-    justification="같은 이름의 원격 브랜치로만 푸시한다. 기본 브랜치로 푸시하지 않는다.",
+    pattern=["git", "push", "-u", "origin"],
+    decision="allow",
     match=["git push -u origin feat/x:feat/x"],
 )
+prefix_rule(pattern=["git", "push", "origin"], decision="allow")
+for push_prefix in [["git", "push"], ["git", "push", "origin"], ["git", "push", "-u", "origin"]]:
+    prefix_rule(
+        pattern=push_prefix + [["main", "master", "main:main", "master:master", "HEAD:main", "HEAD:master", "--force", "-f", "--force-with-lease", "--delete", "--mirror", "--all", "--prune"]],
+        decision="forbidden",
+        justification="기본 브랜치 푸시와 강제·삭제·일괄 푸시는 하지 않는다.",
+    )
 prefix_rule(
     pattern=["git", "push", ["--force", "-f", "--delete", "--mirror"]],
     decision="forbidden",

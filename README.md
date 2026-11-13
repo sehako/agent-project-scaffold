@@ -61,6 +61,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 이후 `/plugin`(Claude Code) 또는 `/plugins`(Codex)에서 `stupid-rabbit`을 설치합니다. 설치한 스킬은 Claude Code와 Codex 모두 `stupid-rabbit:butler`처럼 플러그인 이름을 붙여 호출합니다. Claude Code에서는 `/stupid-rabbit:butler`입니다.
 
 - 권한 규칙(`git switch`, `git config branch.*`, `git push`, `gh pr create` 등)은 플러그인으로 배포되지 않습니다. 사용할 프로젝트의 `.claude/settings.json`과 `.codex/rules/`에 `stupid-rabbit:setup-agent-environment`가 이 저장소의 설정을 항목별로 확인받아 병합합니다.
+- Codex 자율 실행 설정은 같은 스킬이 `.codex/config.toml`에 설치합니다. 프로젝트 파일 작업과 네트워크 사용은 자동으로 진행하고, 프로젝트 밖 작업은 승인을 요청합니다. 이미 승인한 설치 범위는 다시 묻지 않습니다. 새 세션부터 적용되며 실행 옵션이나 관리자 정책이 우선할 수 있습니다.
 - Graphify 스킬은 플러그인에 포함되지 않습니다. Graphify가 없으면 `stupid-rabbit:setup-graphify`(Claude Code에서는 `/stupid-rabbit:setup-graphify`)를 호출하세요. CLI 설치, `graphify install`, 훅 설정 점검을 순서대로 처리합니다. 훅 설정은 직접 병합해야 합니다.
 
 ## 저장소 구성
@@ -77,6 +78,7 @@ codex plugin marketplace add sehako/agent-project-scaffold
 | `.claude/settings.json` | Graphify 훅과 Git·GitHub 명령 권한 |
 | `.claude/output-styles/` | Claude 응답 스타일 지침 |
 | `.codex/rules/project.rules` | 일부 Git·GitHub 명령에 대한 Codex 승인 규칙 |
+| `.codex/config.toml` | Codex 프로젝트 파일 쓰기·네트워크 자율 실행 설정 |
 | `skills-lock.json` | 설치 도구가 기록한 외부 스킬의 출처와 해시 정보. 현재 외부 스킬이 없어 비어 있습니다. |
 
 ## 포함된 워크플로
@@ -120,7 +122,9 @@ butler (입구)
 
 - **Graphify:** 프로젝트 내용으로 지식 그래프를 만들고 조회합니다.
 
-Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktree 생성, 푸시, PR 생성·조회 등 일부 Git·GitHub 작업을 허용하고, 강제 푸시, 삭제 푸시, `main`·`master`로의 푸시, 기본 `pr` 모드에서는 PR 머지를 막습니다. 병합 모드를 설치할 때 해당 권한을 함께 조정합니다. 이 규칙은 명령어 문자열만 비교하므로 `git -C . push`처럼 다른 형태로 쓴 명령은 걸리지 않습니다. 보안 경계가 아닙니다. Codex는 규칙이 접두사만 비교해 인자를 좁힐 수 없어서 `git push`가 승인을 묻도록 설정했습니다. 이 구성을 다른 프로젝트에 적용할 때 권한을 검토하세요.
+Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktree 생성, 로컬 Git 설정, origin 푸시, PR 생성·조회를 사전 승인합니다. 강제 푸시, 삭제 푸시, `main`·`master`로의 푸시는 금지하며 기본 `pr` 모드에서는 PR 머지도 금지합니다. 병합 모드의 권한은 설치 때 조정합니다. Codex의 로컬 설정 허용은 `git config --local` 전체에 적용됩니다. 접두사 규칙은 표준 명령 형태만 검사하므로 옵션 순서가 바뀌거나 `HEAD:main` 이외의 임의 refspec으로 기본 브랜치를 가리키는 경우까지 전부 차단하지는 않습니다. 스킬의 푸시 대상·인자 확인이 함께 필요하며, 이 규칙은 보안 경계가 아닙니다.
+
+Codex는 `workspace-write`, `on-request`, `network_access = true`를 사용합니다. 네트워크를 사용하는 의존성 설치·테스트도 반복 승인 없이 실행할 수 있습니다. `.git`, `.agents`, `.codex` 보호 경로와 프로젝트 밖 파일은 별도 승인이 남을 수 있습니다. 워크트리에서는 해당 경로에서 새 세션을 시작하세요. [공식 권한 문서](https://learn.chatgpt.com/docs/agent-approvals-security)를 참고하세요.
 
 ## 작업 규칙
 
