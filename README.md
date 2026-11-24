@@ -122,7 +122,7 @@ butler (입구)
 
 - **Graphify:** 프로젝트 내용으로 지식 그래프를 만들고 조회합니다.
 
-Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktree 생성, 로컬 Git 설정, origin 푸시, PR 생성·조회를 사전 승인합니다. 강제 푸시, 삭제 푸시, `main`·`master`로의 푸시는 금지하며 기본 `pr` 모드에서는 PR 머지도 금지합니다. 병합 모드의 권한은 설치 때 조정합니다. Codex의 로컬 설정 허용은 `git config --local` 전체에 적용됩니다. 접두사 규칙은 표준 명령 형태만 검사하므로 옵션 순서가 바뀌거나 `HEAD:main` 이외의 임의 refspec으로 기본 브랜치를 가리키는 경우까지 전부 차단하지는 않습니다. 스킬의 푸시 대상·인자 확인이 함께 필요하며, 이 규칙은 보안 경계가 아닙니다.
+Codex 규칙과 Claude 설정은 스테이징, 커밋, 브랜치 전환, worktree 생성, origin 푸시, PR 생성·조회를 사전 승인합니다. Claude 설정은 기준 브랜치 기록용 `git config branch.*`도 사전 승인합니다. 강제 푸시, 삭제 푸시, `main`·`master`로의 푸시는 금지하며 기본 `pr` 모드에서는 PR 머지도 금지합니다. 병합 모드의 권한은 설치 때 조정합니다. Codex는 `git config --local`을 사전 승인하지 않습니다. 접두사 규칙으로는 `branch.*` 키만 골라 허용할 수 없고, 전체를 허용하면 `core.fsmonitor`나 alias로 임의 명령 실행을 설정할 수 있기 때문입니다. 그래서 워크트리를 만들 때 한 번 승인을 요청합니다. 접두사 규칙은 표준 명령 형태만 검사하므로 옵션 순서가 바뀌거나 `HEAD:main` 이외의 임의 refspec으로 기본 브랜치를 가리키는 경우까지 전부 차단하지는 않습니다. 스킬의 푸시 대상·인자 확인이 함께 필요하며, 이 규칙은 보안 경계가 아닙니다.
 
 Codex는 `workspace-write`, `on-request`, `network_access = true`를 사용합니다. 네트워크를 사용하는 의존성 설치·테스트도 반복 승인 없이 실행할 수 있습니다. `.git`, `.agents`, `.codex` 보호 경로와 프로젝트 밖 파일은 별도 승인이 남을 수 있습니다. 워크트리에서는 해당 경로에서 새 세션을 시작하세요. [공식 권한 문서](https://learn.chatgpt.com/docs/agent-approvals-security)를 참고하세요.
 
