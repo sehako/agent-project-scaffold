@@ -136,3 +136,11 @@ chore(scaffold): 에이전트 작업 지침과 스킬 및 개발 환경 설정 �
 ```
 
 `setup-agent-environment` creates `.agent-workflow.json` and confirms permissions for the selected mode. `mergeMethod` supports `squash` (default) and `merge`. Existing deny rules require approval before removal. Auto-merge scheduling is reported separately from completed merging.
+
+## Role models
+
+The main session starts with Codex `codex -m gpt-6.1-sol` or Claude Code `claude --model sonnet`. Design and independent review are delegated to Astra or Opus, while the main session handles implementation, tests, fixes, and PRs. The main model is never switched automatically.
+
+Claude uses the plugin's planner and reviewer. For Codex, install the two role templates into the project's `.codex/agents/` with `setup-agent-environment`, then start a new session. Change models in the role definitions.
+
+Design skills delegate to the planner even when called directly. The main session relays questions and approvals. check-diff runs two reviewers for the spec and slop axes and checks again after fixes. If a role or its assigned model is unavailable, the main session explains why and asks once per session whether to run it with the main model instead. If approved, a new-context agent inheriting the main model runs with the same role instructions, and the step's report records the role, the cause, and the inherited model. Fallbacks in the session that creates the PR (do-*) are also recorded in the PR's verification section. If declined, the step stops and reports. Check the actual model in the run output.
