@@ -107,7 +107,7 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 | `feat-ticket` | Splits a large request into independent units and advises in chat. | butler |
 | `create-worktree` | Creates the feature branch (with the spec commit) and worktree, then stops. | butler (after spec approval or goal confirmation) |
 | `do-feat`, `do-fix`, `do-refactor` | Implement. | You (in the worktree session) |
-| `write-comments` | Cleans comments on changed functions so they state only the behavior each function is responsible for. Removes only the inline comments this branch added and keeps the ones that were already there. | do-* |
+| `write-comments` | Cleans comments on changed functions so they state only the behavior each function is responsible for. Removes only the comments inside functions that this branch added and keeps the ones that were already there. | do-* |
 | `check-diff` | Uses subagents to check spec conformance and unnecessary changes. | do-* |
 | `write-pr` | Pushes and opens the pull request. | do-* |
 | `setup-graphify` | Installs the Graphify CLI and skill and checks the hook settings. | you |
