@@ -62,4 +62,4 @@ do-refactor는 4번 대신 다음을 기준으로 한다. 먼저 고정한 동�
 - 독립된 기능 하나: eval 묶음 하나(검증하는 스킬 동작 하나) 또는 CI 워크플로 하나
 - 스펙 필수 항목: 목적, 검증하는 스킬·동작, 케이스와 채점 기준(통과 기준 포함), 실행 조건(트리거, 자격 증명, 비용 한도, 보고서 게시 여부), 범위 밖, 따르는 문서
 - 구현 전에 읽을 문서: `claude plugin eval --help`, `claude plugin validate --help`, 검증할 스킬의 `SKILL.md`, `README.md`의 코드 작업 워크플로 절
-- 검증: `claude plugin validate .`와 `claude plugin eval . --no-publish`를 실행한다. CI 워크플로는 문법과 트리거를 수동으로 검토한다.
+- 검증: `claude plugin validate .`와 `claude plugin eval . --scaffold --ablation none --model sonnet --max-cost-usd 3 --no-publish`를 실행한다. CI 워크플로는 문법과 트리거를 수동으로 검토한다.
