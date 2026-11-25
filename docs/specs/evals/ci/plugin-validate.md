@@ -7,7 +7,7 @@ PR과 main 푸시마다 `claude plugin validate .`를 자동으로 실행한다.
 ## 검증하는 스킬·동작
 
 - 검증 대상은 저장소 루트의 플러그인과 마켓플레이스다. `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `skills/*/SKILL.md`, `agents/*.md`가 여기에 들어간다. 범위는 `claude plugin validate .`가 검사하는 범위와 같다.
-- 특정 스킬의 실행 동작(분류, 워크트리 생성 등)은 검증하지 않는다. 그것은 eval 단위가 맡는다.
+- 특정 스킬의 실행 동작(분류, 워크트리 생성 등)은 검증하지 않는다.
 
 ## 케이스와 채점 기준
 
@@ -32,7 +32,6 @@ PR과 main 푸시마다 `claude plugin validate .`를 자동으로 실행한다.
 
 ## 범위 밖
 
-- CI에서 eval 실행(`claude plugin eval`). eval은 로컬에서만 실행한다.
 - 브랜치 보호에서 이 검사를 필수로 지정하는 일. 저장소 설정이므로 사용자가 한다.
 - `--strict`, `--profile directory`로 기준을 높이는 일. 루트 CLAUDE.md 경고를 해소하거나 CLAUDE.md를 옮기는 일. 아이콘 추가.
 - Codex 매니페스트(`.agents/plugins/`) 검사.
@@ -40,6 +39,6 @@ PR과 main 푸시마다 `claude plugin validate .`를 자동으로 실행한다.
 
 ## 따르는 문서
 
-- `docs/workflow.md`의 공통 원칙과 eval·CI 프로필
+- `docs/workflow.md`의 공통 원칙과 CI 프로필
 - `claude plugin validate --help`
 - `README.md`의 코드 작업 워크플로 절
