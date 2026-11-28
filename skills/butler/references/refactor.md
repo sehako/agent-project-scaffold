@@ -22,7 +22,6 @@
 ## 추천 프롬프트
 
 ```text
-/stupid-rabbit:do-refactor
 작업: {확인된 작업}
 목표: {확인된 목표}
 대상: {대상 코드}

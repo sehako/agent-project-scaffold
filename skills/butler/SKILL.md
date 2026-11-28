@@ -72,7 +72,8 @@ Codex의 `.codex/config.toml`이 없거나 사용자가 반복 승인 문제를 
 
 - 사용자만 호출하는 스킬(`do-feat`, `do-fix`, `do-refactor`)은 호출하지 않는다. `create-worktree`가 끝나면 답변 맨 끝에 유형별 지침의 형식으로 추천 프롬프트를 남긴다. 새 세션에는 이 대화가 없다.
   - 새 세션에 그대로 붙여 넣도록 코드 블록 하나로 쓴다.
-  - 첫 줄은 호출이고 실행 중인 도구에 맞춘다. Claude Code는 `/stupid-rabbit:do-fix`, Codex는 `stupid-rabbit:do-fix`처럼 쓴다.
+  - 코드 블록에는 입력 항목만 담고 호출 줄은 넣지 않는다.
+  - 코드 블록 바로 앞에 한 줄로, 워크트리 경로에서 새 세션을 열고 해당 `do-*` 스킬을 직접 호출한 다음 아래 내용을 붙여 넣으라고 안내한다. 호출 방법은 실행 중인 도구의 것만 쓴다. Claude Code는 `/stupid-rabbit:do-fix`처럼 `/`로 호출하고, Codex는 `$` 스킬 멘션으로 고른다.
   - 대화에서 사용자가 확인한 내용만 쓰고, 없는 항목은 줄째 뺀다.
 - 호출 체인 안의 스킬(`feat-ticket`, `write-spec`, `create-worktree`, `write-profile`, `setup-agent-environment`)은 이 스킬이 호출한다. `write-profile`과 `setup-agent-environment`는 승인을 받은 뒤, `create-worktree`는 요청과 목표 확인(fix, refactor)이나 스펙 승인(feat) 뒤에 호출한다.
 - 어느 경로든 구현은 `do-*`가 하고, 구현이 끝난 뒤의 검증과 PR은 `do-*`가 이어서 한다. 이 스킬을 거치지 않은 직접 수정은 다루지 않는다.

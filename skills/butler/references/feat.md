@@ -26,6 +26,5 @@
 `create-worktree`가 끝나면 다음을 남긴다. 스펙 내용은 옮겨 적지 않는다.
 
 ```text
-/stupid-rabbit:do-feat
 스펙: {스펙 경로}
 ```
