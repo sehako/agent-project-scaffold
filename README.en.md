@@ -94,7 +94,7 @@ Every path ends the same way: write-comments → check-diff → fix commits → 
 ```
 
 - feat also covers changes to existing features and refactors that need a spec change. Its target is one independent implementation unit (one backend API, one frontend screen, or one batch step). `feat-ticket` splits larger requests and advises in chat.
-- `create-worktree` only creates the branch and worktree, then stops. butler leaves a recommended prompt with what was agreed, and you start a new session at that path and invoke a `do-*` skill with that prompt.
+- `create-worktree` only creates the branch and worktree, then stops. butler leaves a recommended prompt with what was agreed, and you start a new session at that path, invoke a `do-*` skill yourself, and paste the recommended prompt.
 - Project-specific information (what counts as one independent feature per target, required spec items, documents to read, verification commands, and common principles) lives in `docs/workflow.md`, which the skills read.
 - The workflow follows `.agent-workflow.json`: `pr` (default), `local-merge`, or `pr-merge`.
 
